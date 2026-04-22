@@ -1,0 +1,12 @@
+# Things that recur on a calendar: birthdays, anniversaries, annual deadlines,
+# quarterly reviews, board cadences. Seeded during onboarding.
+#
+# Shape:
+#   - name: "Jane's birthday"
+#     date: "--MM-DD"          # use --MM-DD for yearly-no-year, or YYYY-MM-DD
+#     kind: birthday           # birthday | anniversary | deadline | review | other
+#     person_id: jane-doe      # optional link to contacts.yaml
+#     lead_days: 14            # how far in advance to surface in briefings
+#     notes: "likes books"
+
+events: []

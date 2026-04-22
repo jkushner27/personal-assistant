@@ -1,0 +1,17 @@
+# Structured contact book. Seeded during onboarding and updated as you go.
+# Use /who <name> to pull context on a person.
+#
+# Minimal shape per contact:
+#   id: slug-style-unique-id
+#   name: Full Name
+#   role: relationship to principal
+#   org: optional
+#   channels: { email, phone, imessage, signal, whatsapp }
+#   tags: [family, board, team, close-friend, weak-tie, ...]
+#   notes: one-line context
+#   last_touch: YYYY-MM-DD
+#
+# Agents may add structured fields (birthday, partner, kids, gift_ideas)
+# as they learn. Keep PII minimal — no SSNs, no account numbers, ever.
+
+contacts: []

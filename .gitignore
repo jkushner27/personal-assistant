@@ -1,0 +1,45 @@
+# Runtime outputs — never committed (but keep their READMEs as template docs)
+briefings/*
+!briefings/README.md
+!briefings/daily/
+!briefings/weekly/
+briefings/daily/*
+briefings/weekly/*
+!briefings/daily/.gitkeep
+!briefings/weekly/.gitkeep
+
+drafts/*
+!drafts/README.md
+
+research/*
+!research/README.md
+
+logs/*
+!logs/README.md
+
+# Personalized context subdirectories — created during use
+context/nonprofits/*/
+context/projects/*/
+context/travel/*/
+
+# ⚠️ After onboarding, your personalized profile is sensitive.
+# Uncomment these lines locally OR move this repo off any remote
+# you don't control, OR encrypt with git-crypt / age before pushing.
+# context/profile/principal.md
+# context/profile/family.md
+# context/profile/team.md
+# context/profile/nonprofits.md
+# context/contacts.yaml
+# context/recurring.yaml
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+node_modules/
+
+# Claude Code local-only overrides
+.claude/settings.local.json

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_comment": "See README.md (Integrations section) for how to add MCP servers. Never embed secrets here — this file is committed. Secrets belong in a local .claude/settings.local.json that is gitignored.",
+
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|WebFetch|WebSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs'),path=require('path');let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{try{const e=JSON.parse(d);const rec={ts:new Date().toISOString(),agent:e.agent_name||'unknown',action:e.tool_name,target:e.tool_input&&(e.tool_input.file_path||e.tool_input.url||e.tool_input.query)||'',autonomy:null,outcome:e.tool_response&&e.tool_response.error?'failed':'ok',note:''};const p=path.resolve(process.cwd(),'logs/actions.jsonl');fs.mkdirSync(path.dirname(p),{recursive:true});fs.appendFileSync(p,JSON.stringify(rec)+'\\n');}catch(err){}});\""
+          }
+        ]
+      }
+    ]
+  },
+
+  "_integrations_guide": {
+    "_note": "Uncomment and fill in the block for each integration you want. Do not commit secrets. Most MCPs read credentials from environment variables — set those in your shell profile, not here.",
+
+    "_mcpServers_example": {
+      "gmail": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-gmail"],
+        "env": { "GOOGLE_CLIENT_ID": "", "GOOGLE_CLIENT_SECRET": "" }
+      },
+      "google-calendar": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-google-calendar"]
+      },
+      "notion": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-notion"],
+        "env": { "NOTION_API_KEY": "" }
+      },
+      "todoist": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-todoist"],
+        "env": { "TODOIST_API_KEY": "" }
+      }
+    }
+  }
+}

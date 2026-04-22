@@ -1,0 +1,37 @@
+# Autonomy levels control how much the agent team can do without your approval.
+#
+# Levels:
+#   1  Draft only. Nothing leaves without your review.
+#   2  Act low-stakes, escalate judgment.  <-- DEFAULT
+#   3  Act freely, report after.
+#   4  Full deputy. You review the audit log at will.
+#
+# Change a level with:  /autonomy <domain> <level>
+# Agents read this file before every external-facing action. The value at
+# time-of-action is written to logs/actions.jsonl for every action.
+#
+# Hard prohibitions apply regardless of level — see CLAUDE.md.
+
+default: 2
+
+domains:
+  communications: 2   # drafts that go to humans — be conservative
+  calendar:       2   # routine confirmations can move to 3 once you trust it
+  nonprofit:      1   # board/donor comms — start at draft-only
+  travel:         2
+  family:         2
+  health:         1   # medical-adjacent — keep tight
+  relationships: 2   # birthday notes, gifts — personalized, review first
+  research:       3   # reading/briefs are internal; easy to raise
+  projects:       2   # includes bills/finance — never transacts, but still cautious
+
+# Pre-approved outbound categories (only relevant at Level 3+).
+# Agents may send these autonomously when the domain's level is 3 or higher.
+pre_approved_categories:
+  - calendar_confirmation       # "Confirming 2 PM Thursday works."
+  - calendar_decline_polite     # "Sorry, can't make it — schedule is full that day."
+  - simple_acknowledgment       # "Got it, thanks."
+  - info_forwarded_no_action    # "Forwarding FYI, no reply needed."
+
+# Raising the default from 2 is a real decision. Do it after you've seen
+# a week of drafts and trust the team's judgment, not before.
