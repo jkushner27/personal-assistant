@@ -258,6 +258,10 @@ Every folder has its own README with detail.
 
 ---
 
+## Design intent
+
+The original design brief is saved verbatim at [`docs/design-brief.md`](docs/design-brief.md) for transparency. If anything in this repo feels unclear, that's the intent it was built against.
+
 ## Philosophy
 
 - **The principal's time is the scarce resource.** Every design choice should minimize their cognitive load.
